@@ -1,0 +1,48 @@
+/* static/profile.css */
+.profile-container {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #FF4500;
+    margin-bottom: 15px;
+}
+
+.profile-header h2 { color: #FF4500; margin-bottom: 5px; }
+.profile-header p { color: #888; font-size: 14px; }
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    margin: 25px 0;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-item .value { display: block; font-size: 20px; font-weight: bold; color: #fff; }
+.stat-item .label { color: #666; font-size: 12px; text-transform: uppercase; }
+
+.edit-profile-btn {
+    background: #FF4500;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-profile-btn:hover { background: #e63e00; transform: scale(1.05); }

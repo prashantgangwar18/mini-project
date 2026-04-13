@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak | Challenges</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='challenges.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='my_logo.jpg') }}" alt="Logo" class="nav-logo">
+            <span>FitStreak</span>
+        </div>
+        
+        <div class="nav-right">
+            <button class="action-btn" onclick="uploadWorkout()">Upload Workout</button>
+            <a href="/profile" style="text-decoration: none;">
+                <button class="profile-btn">Profile</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="sidebar">
+            <a href="/" id="nav-home"> Home</a>
+            <a href="/leaderboard" id="nav-leaderboard"> Leaderboard</a>
+            <a href="/challenges" id="nav-challenges">Challenges</a>
+            <a href="/friends" id="nav-friends">Friends</a>
+            <a href="/motivation" id="nav-motivation">Motivation</a>
+        </div>
+
+        <div class="main-content">
+            <div class="challenges-header">
+                <h2>Active Challenges</h2>
+                <p>Complete these to earn Points and Diamonds!</p>
+            </div>
+
+            <div class="post-card">
+                <h3>💎 100 Squats Challenge</h3>
+                <p>Target: 100 Squats in one go.</p>
+                <button class="join-btn">Accept Challenge</button>
+            </div>
+
+            <div class="post-card">
+                <h3>💎 5 Minute Plank</h3>
+                <p>Target: Hold plank for 300 seconds.</p>
+                <button class="join-btn">Accept Challenge</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='challenges.js') }}"></script>
+</body>
+</html>

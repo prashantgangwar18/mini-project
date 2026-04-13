@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='my_logo.jpg') }}" alt="Logo" class="nav-logo">
+            <span>FitStreak</span>
+        </div>
+        <div class="nav-right">
+            <button class="action-btn" onclick="uploadWorkout()">Upload Workout</button>
+            <a href="/profile" style="text-decoration: none;">
+                <button class="profile-btn">Profile</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="sidebar">
+            <a href="/" id="nav-home" class="active"> Home</a>
+            <a href="/leaderboard" id="nav-leaderboard"> leaderboard</a>
+            <a href="/challenges" id="nav-challenges"> Challenges</a>
+            <a href="/friends" id="nav-friends">Friends</a>
+            <a href="/motivation" id="nav-motivation"> Motivation</a>
+        </div>
+
+        <div class="main-content">
+            <div class="center-wrapper">
+                
+                <div class="stats-header">
+                    <p>Your Streak: <span id="streak-count">0</span> Days</p>
+                    <p>Rewards: <span id="points-count">0</span> Points </p>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-user">
+                        <div class="avatar"></div>
+                        <p><strong>Amit Maurya</strong> <br> Streak: 15</p>
+                    </div>
+                    
+                    <div class="video-placeholder">
+                        <span>Workout Video Clip</span>
+                    </div>
+
+                    <div class="post-actions">
+                        <button onclick="likePost()" class="btn-icon">❤️ Like (<span id="like-count">12</span>)</button>
+                        <button class="btn-icon">💬 Comment</button>
+                        <button onclick="sharePost()" class="btn-icon">🔗 Share</button>
+                    </div>
+                    
+                    <div class="comment-section">
+                        <input type="text" id="comment-box" placeholder="Write a comment..." required>
+                        <button onclick="postComment()">Post</button>
+                    </div>
+                </div>
+
+            </div> </div>
+
+        <div class="right-bar">
+            <div class="widget">
+                <h4>Trending Challenges</h4>
+                <p>1. 100 Squats 💎</p>
+                <p>2. Plank 3 Mins 💎</p>
+            </div>
+
+            <div class="widget dark-widget">
+                <h4>Daily Task</h4>
+                <p>Complete 50 Push-Ups!</p>
+                <button class="join-btn" onclick="joinChallenge('Push-Ups')">Join Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='home.js') }}"></script>
+</body>
+</html>

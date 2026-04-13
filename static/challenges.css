@@ -1,0 +1,44 @@
+/* static/main.css */
+.dashboard {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 65px);
+}
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0; /* Sidebar ko dabne mat do */
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.main-content {
+    flex: 1; /* Beech ki poori bachi hui jagah iski hai */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Content ko beech mein rakhega */
+    padding: 25px;
+    min-width: 0; 
+}
+
+.right-bar {
+    width: 300px;
+    flex-shrink: 0; /* Right bar ko apni jagah par rakho */
+}
+
+/* Navbar Buttons Normal Style */
+.nav-right {
+    display: flex;
+    gap: 15px;
+}
+
+.profile-btn {
+    background: transparent; color: white; border: 2px solid white;
+    padding: 8px 15px; border-radius: 5px; cursor: pointer;
+    margin-left: 10px;
+}
+
+.action-btn, .btn-icon {
+    background: transparent; color: rgb(255, 255, 255); border: 2px solid white;
+    padding: 8px 15px; border-radius: 5px; cursor: pointer;
+    margin-left: 10px;
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FitStreak | My Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='my_logo.jpg') }}" class="nav-logo">
+            <span>FitStreak</span>
+        </div>
+        <div class="nav-right">
+            <button class="action-btn">Upload Workout</button>
+            <a href="/profile" style="text-decoration: none;">
+                <button class="profile-btn">Profile</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="sidebar">
+            <a href="/">Home</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a href="/challenges">Challenges</a>
+            <a href="/friends">Friends</a>
+            <a href="/profile">Profile</a>
+        </div>
+
+        <div class="main-content">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <img src="{{ url_for('static', filename='profile.jpg') }}" class="profile-avatar">
+                    <h2>Amit Maurya</h2>
+                    <p>Computer Science Student | AKTU</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="value">15 🔥</span>
+                        <span class="label">Streak</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="value">800 💎</span>
+                        <span class="label">Points</span>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="edit-profile-btn" id="editBtn">Edit Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='profile.js') }}"></script>
+</body>
+</html>

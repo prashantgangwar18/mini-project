@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak | Friends</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='friends.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='my_logo.jpg') }}" alt="Logo" class="nav-logo">
+            <span>FitStreak</span>
+        </div>
+        <div class="nav-right">
+            <button class="action-btn" onclick="uploadWorkout()">Upload Workout</button>
+            <a href="/profile" style="text-decoration: none;">
+                <button class="profile-btn">Profile</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="sidebar">
+            <a href="/" id="nav-home">Home</a>
+            <a href="/leaderboard" id="nav-leaderboard">Leaderboard</a>
+            <a href="/challenges" id="nav-challenges">Challenges</a>
+            <a href="/friends" id="nav-friends">Friends</a>
+            <a href="/motivation" id="nav-motivation">Motivation</a>
+        </div>
+
+        <div class="main-content">
+            <div class="search-container">
+                <input type="text" id="friend-search" placeholder="Search friends by name..." onkeyup="searchFriend()">
+            </div>
+
+            <div id="friends-list">
+                <div class="friend-card">
+                    <div class="friend-info">
+                        <div class="friend-avatar">👤</div>
+                        <div>
+                            <h3>Anjali</h3>
+                            <p>Streak: 25 🔥 | 1200 Points</p>
+                        </div>
+                    </div>
+                    <button class="msg-btn" onclick="sendMessage('Anjali')">Message</button>
+                </div>
+
+                <div class="friend-card">
+                    <div class="friend-info">
+                        <div class="friend-avatar">👤</div>
+                        <div>
+                            <h3>Sudhanshu</h3>
+                            <p>Streak: 20 🔥 | 950 Points</p>
+                        </div>
+                    </div>
+                    <button class="msg-btn" onclick="sendMessage('Sudhanshu')">Message</button>
+                </div>
+
+                <div class="friend-card">
+                    <div class="friend-info">
+                        <div class="friend-avatar">👤</div>
+                        <div>
+                            <h3>Vishal</h3>
+                            <p>Streak: 12 🔥 | 600 Points</p>
+                        </div>
+                    </div>
+                    <button class="msg-btn" onclick="sendMessage('Vishal')">Message</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-bar">
+            <div class="widget">
+                <h4>Your Live Stats</h4>
+                <p>My Streak: <span id="streak-count">15</span> 🔥</p>
+                <p>My Points: <span id="points-count">800</span> 💎</p>
+            </div>
+
+            <div class="widget dark-widget">
+                <h4>Suggested for You</h4>
+                <div class="suggestion-item">
+                    <span>Rahul (18🔥)</span>
+                    <button onclick="followUser('Rahul')">Add</button>
+                </div>
+                <div class="suggestion-item" style="margin-top: 10px;">
+                    <span>Priya (30🔥)</span>
+                    <button onclick="followUser('Priya')">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='friends.js') }}"></script>
+</body>
+</html>

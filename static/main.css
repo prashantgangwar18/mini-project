@@ -1,0 +1,100 @@
+/* static/main.css */
+:root {
+    --primary: #FF4500; /* Bright Orange */
+    --nav-bg: rgba(0, 0, 0, 0.95); /* Dark Navbar */
+    --side-bg: rgba(255, 255, 255, 0.03); /* Translucent Sidebar */
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    /* Overlay ko transparent rakha hai taaki image dikhe */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), 
+                url('/static/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white; 
+    margin: 0; 
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    min-height: 100vh;
+}
+
+/* --- NAVBAR (Solid Dark & Sharp) --- */
+.navbar {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 30px; 
+    background: var(--nav-bg);
+    border-bottom: 2px solid var(--primary);
+    height: 65px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.logo-section span { font-weight: 800; font-size: 20px; color: var(--primary); }
+
+
+
+/* --- DASHBOARD & SIDEBAR --- */
+.dashboard { 
+    display: flex; 
+    width: 100%;
+    /* Yahan background nahi hona chahiye taaki body ki image dikhe */
+}
+
+.sidebar {
+    width: 240px; 
+    background: var(--side-bg); 
+    backdrop-filter: blur(15px); /* Glass effect */
+    padding-top: 30px;
+    min-height: calc(100vh - 65px);
+    border-right: 1px solid var(--glass-border);
+    flex-shrink: 0;
+}
+
+.sidebar a {
+    display: block; 
+    color: #ccc; 
+    text-decoration: none;
+    padding: 15px 30px; 
+    margin: 5px 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.sidebar a.active {
+    background: rgba(255, 69, 0, 0.2);
+    color: var(--primary);
+    border-left: 4px solid var(--primary);
+    font-weight: bold;
+}
+
+/* --- MAIN CONTENT (Translucent) --- */
+.main-content { 
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    padding: 40px;
+    background: transparent; /* Taaki peeche ki image dikhe */
+}
+
+/* Common Card Style for all pages */
+.post-card, .challenge-card, .widget {
+    background: rgba(0, 0, 0, 0.6) !important; /* Semi-dark glass */
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 25px;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}

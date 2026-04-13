@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak | Leaderboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='leaderboard.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='my_logo.jpg') }}" alt="Logo" class="nav-logo">
+            <span>FitStreak</span>
+        </div>
+        <div class="nav-right">
+            <button class="action-btn" onclick="uploadWorkout()">Upload Workout</button>
+            <a href="/profile" style="text-decoration: none;">
+                <button class="profile-btn">Profile</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="sidebar">
+            <a href="/" id="nav-home">Home</a>
+            <a href="/leaderboard" id="nav-leaderboard">Leaderboard<a>
+            <a href="/challenges" id="nav-challenges">Challenges</a>
+            <a href="/friends" id="nav-friends">Friends</a>
+            <a href="/motivation" id="nav-motivation">Motivation</a>
+        </div>
+
+        <div class="main-content">
+            <div class="leaderboard-header">
+                <h2> Ranking</h2>
+            </div>
+
+            <table class="leaderboard-table" id="leaderboard-table">
+    <thead>
+        <tr>
+            <th>Rank</th>
+            <th>User</th>
+            <th>Streak</th>
+            <th>Points</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Prashant</td>
+            <td>25</td>
+            <td>1200</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Sudhanshu</td>
+            <td>20</td>
+            <td>950</td>
+        </tr>
+        <tr style="background: rgba(255, 69, 0, 0.1);"> <td>3</td>
+            <td><strong>Amit Maurya</strong></td>
+            <td id="my-streak">15</td>
+            <td id="my-points">800</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Vishal</td>
+            <td>12</td>
+            <td>600</td>
+        </tr>
+    </tbody>
+</table>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='leaderboard.js') }}"></script>
+</body>
+</html>
